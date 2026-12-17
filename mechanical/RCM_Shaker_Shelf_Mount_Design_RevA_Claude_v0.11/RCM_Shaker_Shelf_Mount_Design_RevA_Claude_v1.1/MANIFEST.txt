@@ -1,0 +1,153 @@
+RCM Shaker Shelf Mount - Drawing and Documentation Package, Rev A (Claude v1.1)
+Rev A is the revision in Apptronik's system. It was made from working revision C ("Rev C" inside some files).
+Assembled December 9, 2026. Dimensions in millimeters. Sketch level: not released for machining.
+
+01_Design_Document    Design document, Word and PDF, with the sensors and Thor connections section, the bill of materials, the drawings and the rendered views
+02_Drawing_Package    Drawing package, title block Rev A, 12 sheets, on the Apptronik drawing template (sheet 1 A3, sheets 2-11 A2)
+03_Design_Review      Design review deck, 20 slides, with the rendered views, the system interconnect and the bill of materials
+04_Machinist_Notes    Machinist notes, 22 pages, in order of operations: general notes, then bottom plate, top plate, side post and
+                      Thor holding bracket, each with a title sheet and one sheet per operation, then assembly checks
+05_Cable_Drawings     Cable drawings, title block Rev A, 8 sheets, on the Apptronik drawing template: system interconnect (hubs, Thor power adapter,
+                      Livox lidar chain, VectorNav VN-100), harness layout, cable details, Axon motor cables, motor power cable W19, ground straps W20 and W21, chassis bond cable W22, run list. Plus SVG and draw.io versions for a whiteboard
+06_CAD                STEP and STL for each fabricated part and the 3D printed VectorNav mount, and two assembly STEP files; see README.txt there
+07_Images             Renders with the NVIDIA Thor model, the drawing images, and photos of the sensors, adapters and power adapter
+bom                   Bill of materials, Excel: 35 line items, 74 pieces, with manufacturer, supplier, links, part numbers, unit and extended prices,
+                      reference, documentation and notes columns
+
+Checked when this package was assembled
+- Every STEP and STL file was regenerated from the Rev C design numbers and is byte-identical to the copy in 06_CAD.
+- Hole centers and diameters in the CAD parts match the drawing package and the machinist notes.
+- The drawing package and the machinist notes were regenerated and their text is identical to the copies here.
+- Every STL is a closed mesh whose volume matches the computed part volume.
+
+Drawing template
+- The two drawing sets use the template PDF as a background, with the title block, notes and revision history filled in on top.
+  They are PDFs, not native Onshape drawings. The template's default notes 1 and 2 (reduced-dimension drawing, 0.2 profile tolerance)
+  were replaced, because these parts are hand machined to plus or minus 0.5. Part numbers are left blank: they are assigned in the Apptronik system.
+- Title block revision is A. Part names carry the prefix 433-1_ and use working names until the final names arrive.
+- The design document and the deck state Rev A. The CAD README, the machinist notes and the body text of the design document
+  still use the working label "Rev C" for the same design.
+- Title block names: drawn J. Michalski (Claude AI), checked T. Emmel, approved A. Gupta. The signature and date boxes for
+  checked and approved are blank: the names record who is assigned, not that the drawings have been checked or approved.
+- Drawing package title block: material 6061-T6, no finish. The hold-down bridge sheet still calls for 5052, which bends without cracking.
+- The machinist notes are not on the template.
+
+Known limits of Rev A
+- No STEP file has been opened in Onshape or any other CAD program.
+- The distance from the back row of M8 holes to the stand's vertical plate (15) is scaled from a photo, not measured.
+- Two layout changes await confirmation: the bottom plate at 300 deep, and the Anker hubs at 30 apart.
+- The power supply hold-down is not designed.
+- Findings from the NVIDIA Thor model are only in 05_Cable_Drawings and the rendered views:
+  the Thor's USB-C ports are 6.7 (5a) and 14.6 (5b) right of its centerline, so the MOKiN cable has about 19 spare,
+  not the 24 stated in the design document, drawing package and deck; a plug in the lower display connector would hit
+  the plate behind the pocket; the hold-down bridge covers about 3 of the 100 long fin grille.
+
+Added in v0.6
+- Thor power adapter to Thor USB-C port 5b; Livox Mid-360 lidar through Apptronik adapter 810-000361 Rev B, the Livox power and
+  Ethernet adapter and a 6 ft Cat 6a cable to the Thor's native Ethernet port; VectorNav VN-100 through USB cable VN-C100-0310 to
+  the Thor's top rear left USB-A port. These are in the cable drawings, the drawing package (sheets 9 and 11), the design
+  document, the deck and the bill of materials.
+- The VectorNav mount is listed as a 3D printed part, item 23. Its STEP file has not been received, so it has no drawing and no
+  CAD file here.
+- Not defined yet: the routes of the new cables on the plate. The harness layout and cable
+  detail sheets still show only the USB-C hub cables.
+- Ports 5a and 5b are 7.8 apart center to center: check that the power plug fits beside the right-angle adapter.
+
+Added in v0.7
+- Lidar power is 24 V from the bottom BK Precision supply (cable W13 to the XT30 of the Livox adapter; the cable itself is not
+  defined). The 24 V supply is also the E-stop supply for the Apptronik Axon drive motors. The top BK Precision supply is 48 V
+  for the Axon motors.
+- The Axon motor interconnect is not in this package; its documentation is to come.
+- To confirm: whether an E-stop also removes the lidar's power, since both use the 24 V supply.
+- The VN-100 USB cable is confirmed as VectorNav VN-C100-0310.
+
+Added in v0.8
+- AC power routing: both BK Precision supplies plug into a Commercial Electric YLT-42B wireless remote outlet, which plugs into a
+  120 V AC outlet strip (Amazon B0F13BZ7SK). Shown on the system interconnect, in the run list, the design document and the deck.
+  The Thor power adapter is drawn at the outlet strip; where it plugs in is to be confirmed.
+- Bill of materials: manufacturer, supplier, links, part numbers and prices on every row. Fabricated and 3D printed parts are N/A.
+  Fasteners are McMaster-Carr: M5 flat-head 92703A164, thumb screw 92552A442 (not captive; add a retaining washer), tie wraps
+  7130K12. The M8 screw part number waits on the screw length.
+- Prices are single-unit web prices seen on December 9, 2026, not quotes. Not found: McMaster-Carr prices, the Amazon outlet strip,
+  the Apptronik adapter, and generic parts with no supplier selected. The Anker and MOKiN prices are third-party listings, the Livox
+  price is from a reseller, and the VN-100 price assumes standard calibration.
+
+Added in v0.9
+- Axon motor cables, cable drawings sheet 4, with a callout for each assembly: adapter 320-000167 Rev A (Axon D-sub socket to RJ45
+  and power connector, with the E-stop external connection), extension 810-000517 (1.8 m, D-sub plug to socket, E-stop not broken
+  out), and the E-stop breakout (1.8 m, black and red 16 AWG, spade terminals to the 24 V supply). Also in the run list, the bill
+  of materials (items 26 and 27), the design document and the deck.
+- Open: the number of Axon motors (the bill of materials lists one set), which hub feeds which motor, and the 48 V lead from the
+  top supply to the adapter's power connector. The photo shows the spade-terminal leads, black and yellow, on a 1.8 m D-sub cable;
+  confirm which cable carries the E-stop breakout.
+
+Added in v1.0
+- Design document, Appendix A: parts list with pictures, grouped by category. Each part is marked purchased or fabricated, and
+  fabricated parts as machined, bent sheet metal or 3D printed, with what the part does.
+- Machinist notes, pages 7 and 8: the Thor hold-down bridge as a flat strip, 2 x 25 x 265.8, with dashed bend lines at 10.2, 73.6,
+  196.4 and 247.5 from the lip end, four 90 degree bends at inside radius 2 (bends 1 and 4 up, 2 and 3 down), and the steps to make it.
+- Correction: the bridge's developed length was given as "about 256" in earlier versions. It is 265.8 (K-factor 0.42). The drawing
+  package, bill of materials, design document and deck now say 265.8. Check with one test bend before cutting to length.
+
+Added in this package (Claude v0.6 in the numbering used on the zip; it follows the package I had labeled v1.0)
+- VectorNav VN-100 mount: drawing package sheet 12, drawn from the Onshape STEP model; 06_CAD/step/vectornav_mount.step (as received)
+  and 06_CAD/stl/vectornav_mount.stl. In the bill of materials, design document and deck as item 23, 3D printed.
+- Machinist notes reorganized by operation, with cut-to-size sheets, notch-only sheets and section title sheets.
+- Bill of materials: the machine shop for the four fabricated parts is Airogistic.com. The design document's table still reads
+  "Machine shop, not selected" for those four rows.
+- Drawing package sheet 8: the bridge data table now gives the flat strip length, 265.8.
+
+Changed in this package (Claude v0.7 in the numbering used on the zip; it follows Claude v0.6)
+- VectorNav mount: the VN-100 screws are M2.5. The two 4.0 holes take M2.5 x 0.45 heat-set inserts, McMaster-Carr 94459A768
+  (4 long, for a 4.0 hole), set flush with the VN-100 face. Drawing package sheet 12, bill of materials items 28 and 30,
+  design document, deck, machinist notes page 22 and 06_CAD/README.txt. The M2.5 screw length, and so its part number, is open:
+  it depends on the VN-100 flange thickness.
+- Self-retaining washer for the M5 thumb screw added as item 29, McMaster-Carr 91755A316.
+- The Livox lidar is already mounted on the RCM device under test, so it has no mounting screws in the bill of materials.
+- Item 31 added: Apptronik Apollo 2 Torso Stand Test Fixture, the bottom stand, manually wheeled, with six 45 lb counterweights.
+- The design document's bill of materials now names Airogistic for the four fabricated parts.
+- The "Added in v0.6" to "Added in v1.0" headings above use my earlier numbering, from before the zip numbering was set.
+
+Changed in this package (Claude v0.8 in the numbering used on the zip; it follows Claude v0.7)
+- Motor power cables added: three cables, one per Axon motor, each 3 ft of red and black 12 AWG flexible robotic wire with spade
+  terminals for the 48 V screw terminals of the top BK Precision supply and an XT90 socket (female) for the XT90 plug of the
+  320-000167 adapter. New cable drawing sheet 5 (the run list is now sheet 6), bill of materials item 32, design document, deck,
+  drawing package sheet 11 and 07_Images/drawings/Motor_Power_Cable_W19.png.
+- There are three Axon motors, so items 26 (adapter 320-000167) and 27 (extension 810-000517) are now quantity 3.
+- No photo of the motor power cable was received; the drawing is made from the description. No fuse is defined for it, and three
+  spade terminals share each 48 V terminal of the supply.
+- The cable run list sheet was reset in smaller type: in v0.7 the device table at the bottom of that sheet ran off the page.
+
+Changed in this package (Claude v0.9 in the numbering used on the zip; it follows Claude v0.8)
+- Two ground straps added, each 1 ft of green/yellow 12 AWG flexible robotic wire with a spade terminal on each end.
+  W20 (item 33) joins the negative terminals of the two BK Precision supplies. W21 (item 34) bonds that common return to earth
+  at the ground terminal of the top supply. New cable drawing sheet 6 (the run list is now sheet 7), bill of materials items
+  33 and 34, design document, deck, drawing package sheet 11 and 07_Images/drawings/Ground_Straps_W20_W21.png.
+- W21 is fitted only after checking, unpowered, that the Axon drives do not already tie DC negative to the chassis; if they do,
+  leave W21 off to avoid a ground loop. The check is note 2 on cable drawing sheet 6.
+- The strap length and wire size are proposed values. To confirm on the supply: that the 9104 has a ground terminal beside its
+  output terminals, and that five spade terminals fit on the top supply's negative terminal.
+
+Changed in this package (Claude v1.0 in the numbering used on the zip; it follows Claude v0.9)
+- The earth bond W21 (item 34) is now an off-the-shelf black banana plug patch cord, 4 in long: Pomona B-4-0, from Mouser
+  Electronics. McMaster-Carr lists banana-to-banana leads (6927K41) no shorter than 12 in, so Mouser is used. W20 (item 33)
+  is unchanged. Cable drawing sheet 6, bill of materials, design document, deck and drawing package sheet 11.
+- To confirm: that the 9104's negative and ground terminals take a banana plug; the Mouser stock number (expected 565-B-4-0)
+  and price, which were not read from Mouser's page.
+
+Changed in this package (Claude v1.1 in the numbering used on the zip; it follows Claude v1.0)
+- Chassis bond cable W22 added (item 35): at least 18 in of green/yellow 14 AWG stranded wire, stackable banana plug to the
+  ground terminal of the top supply (stacked on W21), ring terminal for an M8 screw on the stand frame, on bare metal.
+  14 AWG is the equipment grounding size for a 15 A circuit. New cable drawing sheet 7 (the run list is now sheet 8),
+  bill of materials, design document, deck, drawing package sheet 11 and 07_Images/drawings/Chassis_Bond_Cable_W22.png.
+- Item 34, Pomona B-4-0: price 12.28 USD entered. It is a DigiKey listing for the same part, not a Mouser price.
+  The priced total is now 7,204.19 USD over 10 priced lines.
+- The 9104's negative and ground terminals take a banana plug (confirmed December 9).
+- Not chosen: the M8 screw position on the stand for the ring terminal.
+
+File names
+- Document files are named RCM_Shaker_Shelf_Mount_<document>. In v0.5 the machinist notes and the cable SVG and draw.io files
+  were renamed to match. CAD file names and image file names are unchanged.
+- Titles printed inside the documents and drawings still read "Robot Stand Equipment Shelf".
+
+Verify the files: run "sha256sum -c sha256sums" in this folder.

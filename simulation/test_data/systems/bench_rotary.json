@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "motors": [
+    {
+      "id": "MR_001",
+      "type": "rotary",
+      "part": "RB430",
+      "name": "MR_001",
+      "limits": {
+        "max_velocity_radps": 1.0471975511965976,
+        "max_effort_nm": 5.0,
+        "max_kp": 200.0,
+        "max_kd": 5.0,
+        "position_window_rad": 3.490658503988659,
+        "max_motor_current_a": 3.0,
+        "max_spring_nm": 8.0,
+        "min_bus_voltage_v": 0.0
+      },
+      "moves": {
+        "ramp": {
+          "plus_limit": 90.0,
+          "minus_limit": 90.0,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 4.5,
+          "accel": 10.0,
+          "period_s": 4.0,
+          "kp": 150.0,
+          "kd": 1.25,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {},
+      "travel": {},
+      "group": "",
+      "mode_gains": {}
+    }
+  ],
+  "couplings": {}
+}

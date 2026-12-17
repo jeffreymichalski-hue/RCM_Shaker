@@ -1,0 +1,22 @@
+{
+  "move_id": "mR_B006",
+  "name": "Sweep +/-60 deg at 270 deg/min for 60 s",
+  "kind": "sweep",
+  "motor_type": "rotary",
+  "units": "deg",
+  "node": 1,
+  "plus_limit": 60,
+  "minus_limit": 60,
+  "target": 0.0,
+  "amplitude": 5.0,
+  "speed": 4.5,
+  "accel": 20.0,
+  "period_s": 4.0,
+  "duration_s": 2.0,
+  "kp": 150.0,
+  "kd": 1.25,
+  "completion": "continuous",
+  "timeout_s": 60,
+  "tolerance": 0.5,
+  "notes": ""
+}

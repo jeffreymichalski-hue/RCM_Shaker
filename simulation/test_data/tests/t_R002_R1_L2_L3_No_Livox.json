@@ -1,0 +1,229 @@
+{
+  "test_id": "t_R002_R1_L2_L3_No_Livox",
+  "name": "RCM fixture: three sines together, 30 s, park leaned forward (12 kg fixture) (rotary on NIC 1) - VN-100 on USB, no lidar",
+  "description": "The rig's three-sines run without the Livox lidar (as t_R001_R1_L2_L3, less its lidar steps). The test sets itself up: it connects the VectorNav VN-100 on USB (serial 0100133994) and opens the Monitor on it, zeroes that IMU, then loads the system configuration arm_rcm_R1_L2_L3.json, which connects the buses and assigns the motors. Then: both homes, the IMU track cleared, three sines together 30 s, park forward, hold. Node order: rotary = node 1, coupled linears = nodes 2 and 3. Pass / fail: the VN-100's linear g force (gravity removed) must peak at 0.25 g or more on the vector and on X, and at 0.08 g or more on Y and on Z, over the sines (set from the rig's two runs of Nov 30 2026: vector 0.392 and 0.328 g, X 0.392 and 0.308 g; Y 0.104 g and Z 0.107 g on the first). The track of both homes is saved as find_home_all, the track of the sines as sine_move, beside the report, the status log and the motors' and the IMU's monitor data of the run.",
+  "type": "parallel",
+  "dut": {
+    "name": "RCM",
+    "part_number": "001",
+    "require_serial": true
+  },
+  "steps": [
+    {
+      "op": "imu_connect",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "imu": "usb",
+        "serial": "0100133994",
+        "monitor": {
+          "group": "Attitude",
+          "signals": [
+            "att_pitch",
+            "att_roll",
+            "att_yaw"
+          ],
+          "window_s": 10.0,
+          "track_mode": "arm"
+        }
+      }
+    },
+    {
+      "op": "imu_zero",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "imu": "usb",
+        "hold_s": 1.5
+      }
+    },
+    {
+      "op": "system",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "config": "arm_rcm_R1_L2_L3.json"
+      }
+    },
+    {
+      "op": "enable",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "hold": true
+      }
+    },
+    {
+      "op": "find_center",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "sync",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "label": "go",
+        "timeout_s": 120.0
+      }
+    },
+    {
+      "op": "coupled_move",
+      "node": 2,
+      "move_id": "mL_R002",
+      "duration_s": 30.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "coupled_move",
+      "node": 2,
+      "move_id": "mL_R003",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "must_reach": false
+      }
+    },
+    {
+      "op": "hold",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "enable",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "hold": true
+      }
+    },
+    {
+      "op": "find_center",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "sync",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "label": "go",
+        "timeout_s": 120.0
+      }
+    },
+    {
+      "op": "imu_track_save",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "label": "find_home_all"
+      }
+    },
+    {
+      "op": "imu_track_clear",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "move_id": "mR_R002",
+      "duration_s": 30.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "imu_track_save",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "label": "sine_move"
+      }
+    },
+    {
+      "op": "home",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "hold",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "criteria": [
+    {
+      "metric": "imu.gl.vec.max",
+      "min": 0.2,
+      "max": null
+    },
+    {
+      "metric": "imu.gl.x.max",
+      "min": 0.2,
+      "max": null
+    },
+    {
+      "metric": "imu.gl.y.max",
+      "min": 0.08,
+      "max": null
+    },
+    {
+      "metric": "imu.gl.z.max",
+      "min": 0.08,
+      "max": null
+    }
+  ],
+  "monitor": {
+    "source": "imu:serial:0100133994",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

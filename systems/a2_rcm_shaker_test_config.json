@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "robot": "torso_arm",
+  "motors": [
+    {
+      "id": "MR_003",
+      "type": "rotary",
+      "part": "RB430",
+      "name": "MR_003",
+      "limits": {
+        "max_velocity_radps": 0.6981317007977318,
+        "max_effort_nm": 30.0,
+        "max_kp": 2000.0,
+        "max_kd": 50.0,
+        "position_window_rad": 3.490658503988659,
+        "max_motor_current_a": 12.0,
+        "max_spring_nm": 40.0,
+        "min_bus_voltage_v": 40.0
+      },
+      "moves": {
+        "ramp": {
+          "plus_limit": 90.0,
+          "minus_limit": 90.0,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 4.5,
+          "accel": 10.0,
+          "period_s": 4.0,
+          "kp": 600.0,
+          "kd": 20.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {
+        "fast": 15.0,
+        "slow": 5.0,
+        "slow_zone": 10.0,
+        "center": 15.0,
+        "ff": 0.0,
+        "gravity_nm": 0.0,
+        "gravity_zero_deg": 0.0,
+        "search_force": 15.0
+      },
+      "travel": {},
+      "group": "",
+      "mode_gains": {
+        "5": {
+          "kp": 600.0,
+          "kd": 20.0
+        }
+      },
+      "hold_on_enable": true,
+      "manual": {
+        "jog": 3.0,
+        "amplitude": 5.0,
+        "period_s": 8.0,
+        "ramp_speed": 5.0,
+        "sweep_speed": 3.0,
+        "margin": 5.0
+      }
+    },
+    {
+      "id": "ML_001",
+      "type": "linear",
+      "part": "PB320",
+      "name": "ML_001",
+      "limits": {
+        "max_velocity_radps": 0.05,
+        "max_effort_nm": 800.0,
+        "max_kp": 55000.0,
+        "max_kd": 1000.0,
+        "position_window_rad": 0.0691,
+        "max_motor_current_a": 8.0,
+        "max_spring_nm": 1000.0,
+        "min_bus_voltage_v": 40.0
+      },
+      "moves": {
+        "ramp": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 55000.0,
+          "kd": 1000.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        },
+        "hold": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 55000.0,
+          "kd": 1000.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {
+        "fast": 25.0,
+        "slow": 8.0,
+        "slow_zone": 20.0,
+        "center": 25.0,
+        "ff": 135.0,
+        "gravity_nm": 0.0,
+        "gravity_zero_deg": 0.0,
+        "search_force": 500.0
+      },
+      "travel": {},
+      "group": "A",
+      "mode_gains": {
+        "5": {
+          "kp": 55000.0,
+          "kd": 1000.0
+        }
+      },
+      "hold_on_enable": true,
+      "manual": {
+        "jog": 5.0,
+        "amplitude": 5.0,
+        "period_s": 4.0,
+        "ramp_speed": 10.0,
+        "sweep_speed": 10.0,
+        "margin": 3.0
+      }
+    },
+    {
+      "id": "ML_002",
+      "type": "linear",
+      "part": "PB320",
+      "name": "ML_002",
+      "limits": {
+        "max_velocity_radps": 0.05,
+        "max_effort_nm": 800.0,
+        "max_kp": 55000.0,
+        "max_kd": 1000.0,
+        "position_window_rad": 0.0691,
+        "max_motor_current_a": 8.0,
+        "max_spring_nm": 1000.0,
+        "min_bus_voltage_v": 40.0
+      },
+      "moves": {
+        "ramp": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 55000.0,
+          "kd": 1000.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        },
+        "hold": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 55000.0,
+          "kd": 1000.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {
+        "fast": 25.0,
+        "slow": 8.0,
+        "slow_zone": 20.0,
+        "center": 25.0,
+        "ff": 102.0,
+        "gravity_nm": 0.0,
+        "gravity_zero_deg": 0.0,
+        "search_force": 500.0
+      },
+      "travel": {},
+      "group": "A",
+      "mode_gains": {
+        "5": {
+          "kp": 55000.0,
+          "kd": 1000.0
+        }
+      },
+      "hold_on_enable": true,
+      "manual": {
+        "jog": 2.0,
+        "amplitude": 5.0,
+        "period_s": 4.0,
+        "ramp_speed": 5.0,
+        "sweep_speed": 5.0,
+        "margin": 3.0
+      }
+    }
+  ],
+  "couplings": {
+    "A": {
+      "skew": 12.0
+    }
+  },
+  "monitor": {
+    "source": "imu:serial:100426",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  },
+  "robot_model": {
+    "frame": "origin at the hip rotary's center of rotation; X right, Y up, Z out of the back (right-handed)",
+    "joints": [
+      {
+        "id": "hip_yaw",
+        "label": "Hip rotation",
+        "motor": "MR_003",
+        "type": "revolute",
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "id": "bow",
+        "label": "Torso bow",
+        "motors": [
+          "ML_001",
+          "ML_002"
+        ],
+        "type": "pushrod",
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_mm": 44.7,
+        "note": "the pair pulls the torso down about the hip rotary's pivot, the origin (0.8.92); arm_mm 44.7 fitted from the rig's find-home track of 2026-11-25 (69.7 mm of stroke, 89.3 deg of bow) until the measured moment arm replaces it; zero_travel_mm 34.85 (0.8.96): the torso is upright with the pair at its + stroke end, so the stroke's center (the pair's home) is 45 deg forward; the axis is +X: retracting the pair bows the torso forward and down (toward -Z), extending raises it",
+        "zero_travel_mm": 34.85
+      }
+    ],
+    "imu": {
+      "mount_mm": [
+        0.0,
+        1200.0,
+        -150.0
+      ],
+      "link": "bow",
+      "mount_rpy_deg": [
+        270.0,
+        0.0,
+        90.0
+      ],
+      "note": "mount_rpy_deg: the case's roll, pitch, yaw from level; [0, 0, 0] (level) is right for the simulator. The VN-100 on the torso's plate, label toward the front (photographed from the front: printed X to the robot's right, Y up, Z into the plate toward the back) is [270, 0, 90]: set it with the Sensors page's ORIENTATION and Save orientation, then refine with the Monitor's Align mount after a Find Home All and Save System Config. The IMU's own stored orientation (Sensors page, Write to IMU) stays 'No rotation'; the mount lives here."
+    },
+    "imus": {
+      "livox": {
+        "mount_mm": [
+          0.0,
+          1000.0,
+          -100.0
+        ],
+        "link": "bow",
+        "mount_rpy_deg": [
+          45.0,
+          0.0,
+          270.0
+        ]
+      }
+    }
+  },
+  "lidars": {
+    "livox": {
+      "extrinsic": [
+        135.0,
+        0.0,
+        180.0,
+        0.0,
+        1000.0,
+        -100.0
+      ],
+      "host_ip": "192.168.1.50",
+      "lidar_ip": "192.168.1.175",
+      "claim": true,
+      "keep_every": 2,
+      "frame_ms": 200,
+      "color": "distance",
+      "max_points": 8000
+    }
+  },
+  "ports": {
+    "mode": "manual",
+    "motors": {
+      "MR_003": "ethercat_R1",
+      "ML_001": "ethercat_L1",
+      "ML_002": "ethercat_L2"
+    }
+  }
+}

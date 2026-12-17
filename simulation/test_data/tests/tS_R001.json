@@ -1,0 +1,225 @@
+{
+  "test_id": "tS_R001",
+  "name": "RCM fixture: rotary step response, 3 x (+5 / -5 deg)",
+  "description": "Step response of the rotary joint with the 12 kg RCM fixture, measured by the IMU: zero the IMU, home, clear the track, then three times a +5 deg step held 3 s and a -5 deg step held 3 s; home, hold. Pass / fail on the step analysis over the six steps: overshoot at most 25 %, settling time (2 % band) at most 1.5 s, rise time at most 1 s - edit the bounds in the editor's criteria panel.",
+  "type": "sequential",
+  "version": "",
+  "dut": {
+    "name": "RCM_TEST_001",
+    "part_number": "001",
+    "require_serial": false
+  },
+  "steps": [
+    {
+      "op": "imu_zero",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "imu": "any",
+        "hold_s": 1.5
+      }
+    },
+    {
+      "op": "system",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "config": "arm_rcm.json"
+      }
+    },
+    {
+      "op": "enable",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "hold": true
+      }
+    },
+    {
+      "op": "find_center",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "imu_track_clear",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 3,
+      "motor": "",
+      "move_id": "mS_R001",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 3,
+      "motor": "",
+      "move_id": "mS_R002",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 3,
+      "motor": "",
+      "move_id": "mS_R001",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 3,
+      "motor": "",
+      "move_id": "mS_R002",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 3,
+      "motor": "",
+      "move_id": "mS_R001",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 3,
+      "motor": "",
+      "move_id": "mS_R002",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "home",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "hold",
+      "node": 3,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "criteria": [
+    {
+      "metric": "step.overshoot_pct.max",
+      "min": null,
+      "max": 25.0
+    },
+    {
+      "metric": "step.settle_s.max",
+      "min": null,
+      "max": 1.5
+    },
+    {
+      "metric": "step.rise_s.max",
+      "min": null,
+      "max": 1.0
+    }
+  ],
+  "monitor": {
+    "source": "imu:serial:100426",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

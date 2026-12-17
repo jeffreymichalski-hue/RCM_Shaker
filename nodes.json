@@ -1,0 +1,29 @@
+{
+  "2": {
+    "node": 2,
+    "serial": "Apptronik",
+    "motor_type": "linear",
+    "gear_ratio": 80.0,
+    "center_rad": 0.3092755479893299,
+    "stop_pos_rad": 0.34418548397309223,
+    "stop_neg_rad": 0.2743656120055675
+  },
+  "3": {
+    "node": 3,
+    "serial": "Apptronik",
+    "motor_type": "linear",
+    "gear_ratio": 80.0,
+    "center_rad": 0.30924787045631774,
+    "stop_pos_rad": 0.34414726261798023,
+    "stop_neg_rad": 0.27434847829465525
+  },
+  "1": {
+    "node": 1,
+    "serial": "Apptronik",
+    "motor_type": "rotary",
+    "gear_ratio": 80.0,
+    "center_rad": -0.01448085562151391,
+    "stop_pos_rad": 0.660930394224124,
+    "stop_neg_rad": -0.6898921054671519
+  }
+}

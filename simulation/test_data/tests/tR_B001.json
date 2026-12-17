@@ -1,0 +1,140 @@
+{
+  "test_id": "tR_B001",
+  "name": "Bench smoke: connect, enable, find center, ramps, sweep",
+  "description": "Bench smoke test on a fresh mounting: connect, enable, find center, ramps, de-energize.",
+  "type": "sequential",
+  "version": "",
+  "dut": {
+    "name": "Axon rotary actuator",
+    "part_number": "RB430-02",
+    "require_serial": true
+  },
+  "steps": [
+    {
+      "op": "connect",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "select",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "limits",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "position_window_rad": 6.5
+      }
+    },
+    {
+      "op": "enable",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "motor": "",
+      "move_id": "mR_B001",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 2.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "motor": "",
+      "move_id": "mR_B004",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "motor": "",
+      "move_id": "mR_B005",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "motor": "",
+      "move_id": "mR_B006",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "hold",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "disable",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "monitor": {
+    "source": "imu:serial:100426",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

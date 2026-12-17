@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+axddata/
+monitor_data/
+test_results/
+a2_rcm_shaker_settings.json
+axondrive_od_dump.txt
+.~lock.*#
+mechanical/models/Jetson_Thor_DevKit_V01.stp

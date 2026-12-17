@@ -1,0 +1,81 @@
+{
+  "test_id": "tR_A001",
+  "name": "RCM tester: rotary sine, 30 s",
+  "description": "RCM tester, rotary only (bench_rotary.json): find center, 30 s sine, hold.",
+  "type": "sequential",
+  "version": "",
+  "dut": {
+    "name": "RCM_TEST_001",
+    "part_number": "001",
+    "require_serial": false
+  },
+  "steps": [
+    {
+      "op": "system",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "config": "bench_rotary.json"
+      }
+    },
+    {
+      "op": "enable",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "find_center",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "fast": 30.0,
+        "slow": 10.0,
+        "slow_zone": 8.0
+      }
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "motor": "",
+      "move_id": "mR_A001",
+      "duration_s": 30.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "deenergize",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "monitor": {
+    "source": "imu:serial:100426",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

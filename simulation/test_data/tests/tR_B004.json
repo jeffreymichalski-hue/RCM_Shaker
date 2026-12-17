@@ -1,0 +1,100 @@
+{
+  "test_id": "tR_B004",
+  "name": "MichTest1",
+  "description": "RB430 sequential test 1: find center, 12 s sweep at 45 deg/s, home, de-energize.",
+  "type": "sequential",
+  "version": "",
+  "dut": {
+    "name": "RB430",
+    "part_number": "845-000097-H",
+    "require_serial": true
+  },
+  "steps": [
+    {
+      "op": "connect",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "select",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "enable",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "find_center",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "fast": 50.0,
+        "slow": 12.0,
+        "slow_zone": 6.0
+      }
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "motor": "",
+      "move_id": "mR_B011",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "home",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "speed": 45.0,
+        "tolerance": 1.0
+      }
+    },
+    {
+      "op": "deenergize",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "monitor": {
+    "source": "imu:serial:100426",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

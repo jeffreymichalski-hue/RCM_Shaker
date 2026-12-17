@@ -1,0 +1,251 @@
+{
+  "test_id": "t_R001_L1_L2_R3",
+  "name": "RCM fixture: three sines together, 30 s, park leaned forward (12 kg fixture) (rotary on NIC 3)",
+  "description": "RCM shaker test with the 12 kg fixture (arm_rcm.json): reset the IMU to the origin (zero attitude, the Analyze track from zero, before anything moves), the IMU track cleared once both homes are done, three sines together 30 s, park forward, hold. Node order: coupled linears = nodes 1 and 2, rotary = node 3 (arm_rcm.json: the simulator's order, --sim runs it as is). Pass / fail: the IMU's linear g force (vector, gravity removed) must peak at 1 g or more over the sines (0.5 g is the lighter bar: edit the criterion's min). 0.8.97: a monitor step records the IMU first; the track of both homes is saved as find_home_all once both have synced, the track of the sines as sine_move after them - test_results/<start stamp>_<serial>_<label>_<run no>.<ext>, beside the report, the status log and the motors' and IMU's monitor data of the run.",
+  "type": "parallel",
+  "dut": {
+    "name": "RCM",
+    "part_number": "001",
+    "require_serial": true
+  },
+  "steps": [
+    {
+      "op": "monitor",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "selection": {
+          "source": "imu:serial:100426",
+          "group": "Attitude",
+          "signals": [
+            "att_pitch",
+            "att_roll",
+            "att_yaw"
+          ],
+          "window_s": 10.0,
+          "track_mode": "arm",
+          "lever_mm": [
+            0.0,
+            1200.0,
+            -150.0
+          ]
+        }
+      }
+    },
+    {
+      "op": "imu_zero",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "imu": "any",
+        "hold_s": 1.5
+      }
+    },
+    {
+      "op": "system",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "config": "arm_rcm.json"
+      }
+    },
+    {
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "op": "lidar_connect",
+      "params": {
+        "lidar": "sim",
+        "mount": {
+          "mount_mm": [
+            0.0,
+            1000.0,
+            -100.0
+          ],
+          "mount_rpy_deg": [
+            45.0,
+            0.0,
+            270.0
+          ]
+        }
+      }
+    },
+    {
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "op": "imu_zero",
+      "params": {
+        "imu": "livox",
+        "hold_s": 1.5
+      }
+    },
+    {
+      "op": "enable",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "hold": true
+      }
+    },
+    {
+      "op": "find_center",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "sync",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "label": "go",
+        "timeout_s": 120.0
+      }
+    },
+    {
+      "op": "coupled_move",
+      "node": 1,
+      "move_id": "mL_R002",
+      "duration_s": 30.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "coupled_move",
+      "node": 1,
+      "move_id": "mL_R003",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "must_reach": false
+      }
+    },
+    {
+      "op": "hold",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "enable",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "hold": true
+      }
+    },
+    {
+      "op": "find_center",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "sync",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "label": "go",
+        "timeout_s": 120.0
+      }
+    },
+    {
+      "op": "imu_track_save",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "label": "find_home_all"
+      }
+    },
+    {
+      "op": "imu_track_clear",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 3,
+      "move_id": "mR_R002",
+      "duration_s": 30.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "imu_track_save",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "label": "sine_move"
+      }
+    },
+    {
+      "op": "home",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "hold",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "criteria": [
+    {
+      "metric": "imu.gl.vec.max",
+      "min": 1.0,
+      "max": null
+    }
+  ],
+  "monitor": {
+    "source": "imu:serial:47MCPSIM000001",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

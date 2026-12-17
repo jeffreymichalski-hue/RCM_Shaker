@@ -1,0 +1,145 @@
+{
+  "test_id": "tL_B002",
+  "name": "Linear ramp check (finds the center first)",
+  "description": "Linear ramp check: find center, ramp to +10 and -10 mm, home, de-energize.",
+  "type": "sequential",
+  "version": "",
+  "dut": {
+    "name": "Axon linear actuator",
+    "part_number": "PB430-02",
+    "require_serial": true
+  },
+  "steps": [
+    {
+      "op": "connect",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "select",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "limits",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "max_velocity_radps": 0.1,
+        "max_effort_nm": 100.0,
+        "max_kp": 50000.0,
+        "max_kd": 1000.0,
+        "position_window_rad": 0.2,
+        "max_motor_current_a": 3.0,
+        "max_spring_nm": 200.0
+      }
+    },
+    {
+      "op": "enable",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "find_center",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "fast": 20.0,
+        "slow": 5.0,
+        "slow_zone": 3.0,
+        "timeout_s": 30.0
+      }
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "motor": "",
+      "move_id": "mL_B003",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "motor": "",
+      "move_id": "mL_B004",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "home",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "speed": 20.0,
+        "tolerance": 0.5
+      }
+    },
+    {
+      "op": "deenergize",
+      "node": 1,
+      "motor": "",
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "monitor": {
+    "source": "imu:serial:100426",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

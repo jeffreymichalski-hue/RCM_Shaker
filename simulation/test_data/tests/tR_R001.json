@@ -1,0 +1,73 @@
+{
+  "test_id": "tR_R001",
+  "name": "RCM fixture: rotary sine, 30 s (12 kg fixture)",
+  "description": "Arm with the 12 kg RCM fixture: rotary find center, +/-10 deg 8 s sine for 30 s, hold.",
+  "type": "sequential",
+  "dut": {
+    "name": "RCM_TEST_001",
+    "part_number": "001",
+    "require_serial": false
+  },
+  "steps": [
+    {
+      "op": "system",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "config": "arm_rcm.json"
+      }
+    },
+    {
+      "op": "enable",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "hold": true
+      }
+    },
+    {
+      "op": "find_center",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 3,
+      "move_id": "mR_R001",
+      "duration_s": 30.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "hold",
+      "node": 3,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "monitor": {
+    "source": "imu:serial:100426",
+    "group": "Attitude",
+    "signals": [
+      "att_pitch",
+      "att_roll",
+      "att_yaw"
+    ],
+    "window_s": 10.0,
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

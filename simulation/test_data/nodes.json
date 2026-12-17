@@ -1,0 +1,29 @@
+{
+  "1": {
+    "node": 1,
+    "serial": "sim-rotary",
+    "motor_type": "rotary",
+    "gear_ratio": 80.0,
+    "center_rad": 0.0,
+    "stop_pos_rad": 1.7453361511230467,
+    "stop_neg_rad": -1.7453361511230467
+  },
+  "2": {
+    "node": 2,
+    "serial": "sim-linear",
+    "motor_type": "linear",
+    "gear_ratio": 4000.0,
+    "center_rad": 0.0,
+    "stop_pos_rad": 0.0345001220703125,
+    "stop_neg_rad": -0.0345001220703125
+  },
+  "3": {
+    "node": 3,
+    "serial": "sim-linear",
+    "motor_type": "linear",
+    "gear_ratio": 4000.0,
+    "center_rad": 0.0,
+    "stop_pos_rad": 0.0345001220703125,
+    "stop_neg_rad": -0.0345001220703125
+  }
+}

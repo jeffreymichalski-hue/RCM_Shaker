@@ -1,0 +1,22 @@
+{
+  "move_id": "mR_B004",
+  "name": "Ramp to +30 deg from center at 270 deg/min",
+  "kind": "ramp",
+  "motor_type": "rotary",
+  "units": "deg",
+  "node": 1,
+  "plus_limit": 80,
+  "minus_limit": 80,
+  "target": 30.0,
+  "amplitude": 5.0,
+  "speed": 4.5,
+  "accel": 10.0,
+  "period_s": 4.0,
+  "duration_s": 2.0,
+  "kp": 150.0,
+  "kd": 1.25,
+  "completion": "timed",
+  "timeout_s": 30,
+  "tolerance": 1.5,
+  "notes": ""
+}

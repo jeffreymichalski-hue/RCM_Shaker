@@ -1,0 +1,22 @@
+{
+  "move_id": "mR_B002",
+  "name": "Hold at current position",
+  "kind": "hold",
+  "motor_type": "rotary",
+  "units": "deg",
+  "node": 1,
+  "plus_limit": 90.0,
+  "minus_limit": 90.0,
+  "target": 0.0,
+  "amplitude": 5.0,
+  "speed": 4.5,
+  "accel": 20.0,
+  "period_s": 4.0,
+  "duration_s": 2.0,
+  "kp": 150.0,
+  "kd": 1.25,
+  "completion": "timed",
+  "timeout_s": 2,
+  "tolerance": 0.5,
+  "notes": ""
+}

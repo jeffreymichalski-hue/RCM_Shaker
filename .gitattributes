@@ -1,0 +1,1 @@
+mechanical/models/*.stp filter=lfs diff=lfs merge=lfs -text

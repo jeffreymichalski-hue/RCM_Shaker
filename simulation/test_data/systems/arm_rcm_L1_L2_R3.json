@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "motors": [
+    {
+      "id": "ML_001",
+      "type": "linear",
+      "part": "PB320",
+      "name": "ML_001",
+      "limits": {
+        "max_velocity_radps": 0.05,
+        "max_effort_nm": 800.0,
+        "max_kp": 55000.0,
+        "max_kd": 1000.0,
+        "position_window_rad": 0.0691,
+        "max_motor_current_a": 8.0,
+        "max_spring_nm": 1000.0,
+        "min_bus_voltage_v": 40.0
+      },
+      "moves": {
+        "ramp": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 55000.0,
+          "kd": 1000.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        },
+        "hold": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 55000.0,
+          "kd": 1000.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {
+        "fast": 25.0,
+        "slow": 8.0,
+        "slow_zone": 20.0,
+        "center": 25.0,
+        "ff": 135.0,
+        "gravity_nm": 0.0,
+        "gravity_zero_deg": 0.0,
+        "search_force": 500.0
+      },
+      "travel": {},
+      "group": "A",
+      "mode_gains": {
+        "5": {
+          "kp": 55000.0,
+          "kd": 1000.0
+        }
+      },
+      "hold_on_enable": true,
+      "manual": {
+        "jog": 5.0,
+        "amplitude": 5.0,
+        "period_s": 4.0,
+        "ramp_speed": 10.0,
+        "sweep_speed": 10.0,
+        "margin": 3.0
+      }
+    },
+    {
+      "id": "ML_002",
+      "type": "linear",
+      "part": "PB320",
+      "name": "ML_002",
+      "limits": {
+        "max_velocity_radps": 0.05,
+        "max_effort_nm": 800.0,
+        "max_kp": 55000.0,
+        "max_kd": 1000.0,
+        "position_window_rad": 0.0691,
+        "max_motor_current_a": 8.0,
+        "max_spring_nm": 1000.0,
+        "min_bus_voltage_v": 40.0
+      },
+      "moves": {
+        "ramp": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 55000.0,
+          "kd": 1000.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        },
+        "hold": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 55000.0,
+          "kd": 1000.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {
+        "fast": 25.0,
+        "slow": 8.0,
+        "slow_zone": 20.0,
+        "center": 25.0,
+        "ff": 102.0,
+        "gravity_nm": 0.0,
+        "gravity_zero_deg": 0.0,
+        "search_force": 500.0
+      },
+      "travel": {},
+      "group": "A",
+      "mode_gains": {
+        "5": {
+          "kp": 55000.0,
+          "kd": 1000.0
+        }
+      },
+      "hold_on_enable": true,
+      "manual": {
+        "jog": 2.0,
+        "amplitude": 5.0,
+        "period_s": 4.0,
+        "ramp_speed": 5.0,
+        "sweep_speed": 5.0,
+        "margin": 3.0
+      }
+    },
+    {
+      "id": "MR_003",
+      "type": "rotary",
+      "part": "RB430",
+      "name": "MR_003",
+      "limits": {
+        "max_velocity_radps": 0.6981317007977318,
+        "max_effort_nm": 30.0,
+        "max_kp": 2000.0,
+        "max_kd": 50.0,
+        "position_window_rad": 3.490658503988659,
+        "max_motor_current_a": 12.0,
+        "max_spring_nm": 40.0,
+        "min_bus_voltage_v": 40.0
+      },
+      "moves": {
+        "ramp": {
+          "plus_limit": 90.0,
+          "minus_limit": 90.0,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 4.5,
+          "accel": 10.0,
+          "period_s": 4.0,
+          "kp": 600.0,
+          "kd": 20.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {
+        "fast": 15.0,
+        "slow": 5.0,
+        "slow_zone": 10.0,
+        "center": 15.0,
+        "ff": 0.0,
+        "gravity_nm": 0.0,
+        "gravity_zero_deg": 0.0,
+        "search_force": 15.0
+      },
+      "travel": {},
+      "group": "",
+      "mode_gains": {
+        "5": {
+          "kp": 600.0,
+          "kd": 20.0
+        }
+      },
+      "hold_on_enable": true,
+      "manual": {
+        "jog": 3.0,
+        "amplitude": 5.0,
+        "period_s": 8.0,
+        "ramp_speed": 5.0,
+        "sweep_speed": 3.0,
+        "margin": 5.0
+      }
+    }
+  ],
+  "couplings": {
+    "A": {
+      "skew": 12.0
+    }
+  }
+}

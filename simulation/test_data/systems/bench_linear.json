@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "motors": [
+    {
+      "id": "ML_001",
+      "type": "linear",
+      "part": "PB320",
+      "name": "ML_001",
+      "limits": {
+        "max_velocity_radps": 0.06,
+        "max_effort_nm": 100.0,
+        "max_kp": 50000.0,
+        "max_kd": 1000.0,
+        "position_window_rad": 0.0741,
+        "max_motor_current_a": 3.0,
+        "max_spring_nm": 200.0,
+        "min_bus_voltage_v": 0.0
+      },
+      "moves": {
+        "ramp": {
+          "plus_limit": 31.5,
+          "minus_limit": 31.5,
+          "target": 20.0,
+          "amplitude": 10.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 20000.0,
+          "kd": 300.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        },
+        "sine": {
+          "plus_limit": 34.0,
+          "minus_limit": 31.0,
+          "target": 20.0,
+          "amplitude": 15.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 2.0,
+          "kp": 20000.0,
+          "kd": 300.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {},
+      "travel": {},
+      "group": "A"
+    },
+    {
+      "id": "ML_002",
+      "type": "linear",
+      "part": "PB320",
+      "name": "ML_002",
+      "limits": {
+        "max_velocity_radps": 0.06,
+        "max_effort_nm": 100.0,
+        "max_kp": 50000.0,
+        "max_kd": 1000.0,
+        "position_window_rad": 0.0741,
+        "max_motor_current_a": 3.0,
+        "max_spring_nm": 200.0,
+        "min_bus_voltage_v": 0.0
+      },
+      "moves": {
+        "sine": {
+          "plus_limit": 34.0,
+          "minus_limit": 31.0,
+          "target": 0.0,
+          "amplitude": 15.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 20000.0,
+          "kd": 300.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        },
+        "ramp": {
+          "plus_limit": 34.0,
+          "minus_limit": 34.0,
+          "target": 0.0,
+          "amplitude": 5.0,
+          "speed": 20.0,
+          "accel": 100.0,
+          "period_s": 4.0,
+          "kp": 20000.0,
+          "kd": 300.0,
+          "completion": "timed",
+          "timeout_s": 30.0,
+          "tolerance": 1.0,
+          "ff_torque_nm": 0.0,
+          "gravity_nm": 0.0,
+          "gravity_zero_deg": 0.0
+        }
+      },
+      "home": {},
+      "travel": {},
+      "group": "A"
+    }
+  ],
+  "couplings": {
+    "A": {
+      "skew": 11.0
+    }
+  }
+}

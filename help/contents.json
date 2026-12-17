@@ -1,0 +1,13 @@
+{
+  "note": "The books of the A2 RCM Shaker help, in the order of the contents. A file that is missing is skipped. A document's first # heading is its title; ## are chapters and ### sections.",
+  "books": [
+    {"file": "help/00_welcome.md"},
+    {"file": "help/20_quick_start.md"},
+    {"file": "help/40_settings.md"},
+    {"file": "help/10_launch_screen.md"},
+    {"file": "documentation/A2_RCM_Shaker_User_Guide.md"},
+    {"file": "help/30_troubleshooting.md"},
+    {"file": "help/90_shortcuts.md"},
+    {"file": "help/95_whats_new.md"}
+  ]
+}

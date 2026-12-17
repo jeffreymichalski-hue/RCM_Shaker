@@ -1,0 +1,512 @@
+{
+  "test_id": "tD_TORSO_001",
+  "name": "Torso demo: bow steps, then hip rotation steps, measured by the IMU",
+  "description": "The combined torso step demo (0.8.81): zero the IMU on the torso (0, 1200, -150 mm: the back plate, forward of the hip axis), find both centers, then five bow steps of +-30 mm on the coupled linear pair (Group A) with the Monitor on the linear motor - commanded and measured position and velocity; the IMU's velocity and position estimates on its tab - then the bow to its top (+60 mm) and five hip rotation steps of +-25 deg with the Monitor on the rotary (in degrees), then All motors; home, hold. Pass / fail on the step analysis over all ten steps: overshoot at most 25 %, settling time (2 % band) at most 1.5 s, rise time at most 1 s - placeholders to tune from real runs.",
+  "type": "sequential",
+  "dut": {
+    "name": "TORSO_DEMO",
+    "part_number": "001",
+    "require_serial": false
+  },
+  "steps": [
+    {
+      "op": "imu_zero",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "imu": "any",
+        "hold_s": 1.5
+      }
+    },
+    {
+      "op": "system",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "config": "arm_rcm_R1_L2_L3.json"
+      }
+    },
+    {
+      "op": "enable",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "hold": true
+      }
+    },
+    {
+      "op": "enable",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "hold": true
+      }
+    },
+    {
+      "op": "find_center",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "find_center",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "monitor",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "selection": {
+          "source": "motor:ML_001",
+          "group": "",
+          "window_s": 12.0,
+          "signals": [
+            "actuator__position__m__fxp",
+            "actuator__velocity__mps__fxp",
+            "cmd:cmd__actuator__position__m__fxp",
+            "cmd:cmd__actuator__velocity__mps__fxp"
+          ],
+          "selections": {
+            "motor:ML_001": {
+              "shown": [
+                "actuator__position__m__fxp",
+                "actuator__velocity__mps__fxp",
+                "cmd:cmd__actuator__position__m__fxp",
+                "cmd:cmd__actuator__velocity__mps__fxp"
+              ],
+              "hidden": []
+            },
+            "imu:serial:100426": {
+              "shown": [
+                "vel_x",
+                "vel_y",
+                "vel_z",
+                "pos_x",
+                "pos_y",
+                "pos_z"
+              ],
+              "hidden": []
+            }
+          },
+          "track_mode": "arm",
+          "lever_mm": [
+            0.0,
+            1200.0,
+            -150.0
+          ]
+        }
+      }
+    },
+    {
+      "op": "imu_track_clear",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "coupled_move",
+      "node": 2,
+      "move_id": "mD_L030",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "coupled_move",
+      "node": 2,
+      "move_id": "mD_L030n",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "coupled_move",
+      "node": 2,
+      "move_id": "mD_L030",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "coupled_move",
+      "node": 2,
+      "move_id": "mD_L030n",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "coupled_move",
+      "node": 2,
+      "move_id": "mD_L030",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "coupled_move",
+      "node": 2,
+      "move_id": "mD_Ltop",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "monitor",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "selection": {
+          "source": "motor:MR_003",
+          "group": "",
+          "window_s": 12.0,
+          "signals": [
+            "actuator__position__fxp_rad",
+            "actuator__velocity__fxp_radps",
+            "cmd:cmd__actuator__position__rad",
+            "cmd:cmd__actuator__velocity__fxp_radps"
+          ],
+          "selections": {
+            "motor:MR_003": {
+              "shown": [
+                "actuator__position__fxp_rad",
+                "actuator__velocity__fxp_radps",
+                "cmd:cmd__actuator__position__rad",
+                "cmd:cmd__actuator__velocity__fxp_radps"
+              ],
+              "hidden": []
+            },
+            "motor:ML_001": {
+              "shown": [
+                "actuator__position__m__fxp",
+                "actuator__velocity__mps__fxp",
+                "cmd:cmd__actuator__position__m__fxp",
+                "cmd:cmd__actuator__velocity__mps__fxp"
+              ],
+              "hidden": []
+            },
+            "imu:serial:100426": {
+              "shown": [
+                "vel_x",
+                "vel_y",
+                "vel_z",
+                "pos_x",
+                "pos_y",
+                "pos_z"
+              ],
+              "hidden": []
+            }
+          },
+          "track_mode": "arm",
+          "lever_mm": [
+            0.0,
+            1200.0,
+            -150.0
+          ]
+        }
+      }
+    },
+    {
+      "op": "imu_track_clear",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "move_id": "mD_R025",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "move_id": "mD_R025n",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "move_id": "mD_R025",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "move_id": "mD_R025n",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "move",
+      "node": 1,
+      "move_id": "mD_R025",
+      "duration_s": 3.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "dwell",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 1.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "monitor",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {
+        "selection": {
+          "source": "all",
+          "group": "",
+          "window_s": 60.0,
+          "signals": [],
+          "selections": {
+            "motor:MR_003": {
+              "shown": [
+                "actuator__position__fxp_rad",
+                "actuator__velocity__fxp_radps",
+                "cmd:cmd__actuator__position__rad",
+                "cmd:cmd__actuator__velocity__fxp_radps"
+              ],
+              "hidden": []
+            },
+            "motor:ML_001": {
+              "shown": [
+                "actuator__position__m__fxp",
+                "actuator__velocity__mps__fxp",
+                "cmd:cmd__actuator__position__m__fxp",
+                "cmd:cmd__actuator__velocity__mps__fxp"
+              ],
+              "hidden": []
+            },
+            "imu:serial:100426": {
+              "shown": [
+                "vel_x",
+                "vel_y",
+                "vel_z",
+                "pos_x",
+                "pos_y",
+                "pos_z"
+              ],
+              "hidden": []
+            }
+          },
+          "track_mode": "arm",
+          "lever_mm": [
+            0.0,
+            1200.0,
+            -150.0
+          ]
+        }
+      }
+    },
+    {
+      "op": "home",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "home",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "hold",
+      "node": 1,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    },
+    {
+      "op": "hold",
+      "node": 2,
+      "move_id": "",
+      "duration_s": 0.0,
+      "start_s": 0.0,
+      "params": {}
+    }
+  ],
+  "criteria": [
+    {
+      "metric": "step.overshoot_pct.max",
+      "min": null,
+      "max": 25.0
+    },
+    {
+      "metric": "step.settle_s.max",
+      "min": null,
+      "max": 1.5
+    },
+    {
+      "metric": "step.rise_s.max",
+      "min": null,
+      "max": 1.0
+    },
+    {
+      "metric": "step.count",
+      "min": 10,
+      "max": null
+    }
+  ],
+  "monitor": {
+    "source": "motor:ML_001",
+    "group": "",
+    "window_s": 12.0,
+    "signals": [
+      "actuator__position__m__fxp",
+      "actuator__velocity__mps__fxp",
+      "cmd:cmd__actuator__position__m__fxp",
+      "cmd:cmd__actuator__velocity__mps__fxp"
+    ],
+    "selections": {
+      "motor:ML_001": {
+        "shown": [
+          "actuator__position__m__fxp",
+          "actuator__velocity__mps__fxp",
+          "cmd:cmd__actuator__position__m__fxp",
+          "cmd:cmd__actuator__velocity__mps__fxp"
+        ],
+        "hidden": []
+      },
+      "imu:serial:100426": {
+        "shown": [
+          "vel_x",
+          "vel_y",
+          "vel_z",
+          "pos_x",
+          "pos_y",
+          "pos_z"
+        ],
+        "hidden": []
+      }
+    },
+    "track_mode": "arm",
+    "lever_mm": [
+      0.0,
+      1200.0,
+      -150.0
+    ]
+  }
+}

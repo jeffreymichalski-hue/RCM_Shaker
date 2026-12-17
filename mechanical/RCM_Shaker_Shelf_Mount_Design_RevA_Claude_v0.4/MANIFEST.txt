@@ -1,0 +1,41 @@
+Robot Stand Equipment Shelf - Drawing and Documentation Package, Rev A
+Rev A is the revision in Apptronik's system. It was made from working revision C ("Rev C" inside some files).
+Assembled December 9, 2026. Dimensions in millimeters. Sketch level: not released for machining.
+
+01_Design_Document    Design document, Word and PDF, 25 pages, 13 pictures including the drawings and the rendered views
+02_Drawing_Package    Drawing package, title block Rev A, 11 sheets, on the Apptronik drawing template (sheet 1 A3, sheets 2-11 A2)
+03_Design_Review      Design review deck, 17 slides, with the rendered views
+04_Machinist_Notes    machinist_notes.pdf: hole charts, drill bits, routing coordinates, 7 pages
+05_Cable_Drawings     Cable drawings, title block Rev A, 4 sheets, on the Apptronik drawing template, plus SVG and draw.io versions for a whiteboard
+06_CAD                STEP and STL for each fabricated part, and two assembly STEP files; see README.txt there
+07_Images             Renders with the NVIDIA Thor model, and the drawing images
+
+Checked when this package was assembled
+- Every STEP and STL file was regenerated from the Rev C design numbers and is byte-identical to the copy in 06_CAD.
+- Hole centers and diameters in the CAD parts match the drawing package and the machinist notes.
+- The drawing package and the machinist notes were regenerated and their text is identical to the copies here.
+- Every STL is a closed mesh whose volume matches the computed part volume.
+
+Drawing template
+- The two drawing sets use the template PDF as a background, with the title block, notes and revision history filled in on top.
+  They are PDFs, not native Onshape drawings. The template's default notes 1 and 2 (reduced-dimension drawing, 0.2 profile tolerance)
+  were replaced, because these parts are hand machined to plus or minus 0.5. Part numbers are left blank: they are assigned in the Apptronik system.
+- Title block revision is A. Part names carry the prefix 433-1_ and use working names until the final names arrive.
+- The design document and the deck state Rev A. The CAD README, the machinist notes and the body text of the design document
+  still use the working label "Rev C" for the same design.
+- Title block names: drawn J. Michalski (Claude AI), checked T. Emmel, approved A. Gupta. The signature and date boxes for
+  checked and approved are blank: the names record who is assigned, not that the drawings have been checked or approved.
+- Drawing package title block: material 6061-T6, no finish. The hold-down bridge sheet still calls for 5052, which bends without cracking.
+- The machinist notes are not on the template.
+
+Known limits of Rev A
+- No STEP file has been opened in Onshape or any other CAD program.
+- The distance from the back row of M8 holes to the stand's vertical plate (15) is scaled from a photo, not measured.
+- Two layout changes await confirmation: the bottom plate at 300 deep, and the Anker hubs at 30 apart.
+- The power supply hold-down is not designed.
+- Findings from the NVIDIA Thor model are only in 05_Cable_Drawings and the rendered views:
+  the Thor's USB-C ports are 6.7 (5a) and 14.6 (5b) right of its centerline, so the MOKiN cable has about 19 spare,
+  not the 24 stated in the design document, drawing package and deck; a plug in the lower display connector would hit
+  the plate behind the pocket; the hold-down bridge covers about 3 of the 100 long fin grille.
+
+Verify the files: run "sha256sum -c sha256sums" in this folder.
